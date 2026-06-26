@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог настольных игр</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <!-- Панель пользователя -->
+    <div class="user-panel">
+        <div>
+            <span class="user-info" sec:authorize="isAuthenticated()">
+                Вы вошли как: <span sec:authentication="name"></span>
+            </span>
+        </div>
+        <div>
+            <form action="/logout" method="post" class="action-form">
+                <button type="submit" class="btn logout-btn">Выйти</button>
+            </form>
+        </div>
+    </div>
+
+    <h1>Список игр</h1>
+    <p><a href="/publishers" class="back-link">Управление издателями →</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Название</th>
+            <th>Игроки</th>
+            <th>Возраст</th>
+            <th>Жанр</th>
+            <th>Издатель</th>
+            <th>Дата создания</th>
+            <th th:if="${isAdmin}" class="actions-header">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="game : ${games}" th:classappend="${game.deleted} ? 'deleted-row' : ''">
+            <td th:text="${game.name}">Название</td>
+            <td th:text="${game.minPlayers} + '–' + ${game.maxPlayers}">2–4</td>
+            <td th:text="${game.ageRecommendation} + '+'">10+</td>
+            <td th:text="${game.genre.russianName}">Стратегия</td>
+            <td th:text="${game.publisher.name}">Издатель</td>
+            <td th:text="${#temporals.format(game.createdDate, 'dd.MM.yyyy HH:mm')}">01.01.2025 12:00</td>
+            <td th:if="${isAdmin}" class="actions-cell">
+                <form th:if="${!game.deleted}" action="/boardgames/delete" th:action="@{/boardgames/delete/{id}(id=${game.id})}" method="post" class="action-form">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить игру?')">Удалить</button>
+                </form>
+                <form th:if="${game.deleted}" action="/boardgames/restore" th:action="@{/boardgames/restore/{id}(id=${game.id})}" method="post" class="action-form">
+                    <button type="submit" class="btn btn-success">Восстановить</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Добавить игру</h2>
+    <form action="/boardgames/add" method="post">
+        <input type="text" name="name" placeholder="Название" required>
+        <input type="number" name="minPlayers" placeholder="Мин. игроков" required>
+        <input type="number" name="maxPlayers" placeholder="Макс. игроков" required>
+        <input type="number" name="ageRecommendation" placeholder="Рекомендуемый возраст" required>
+        <select name="genre">
+            <option th:each="g : ${genres}" th:value="${g}" th:text="${g.russianName}">Стратегия</option>
+        </select>
+        <select name="publisherId">
+            <option th:each="p : ${publishers}" th:value="${p.id}" th:text="${p.name}">Издатель</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Добавить</button>
+    </form>
+</div>
+</body>
+</html>

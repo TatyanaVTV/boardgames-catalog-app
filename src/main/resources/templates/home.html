@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог настольных игр</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container home-container">
+    <h1 class="home-title">Добро пожаловать в каталог настольных игр</h1>
+
+    <div th:if="${!authenticated}">
+        <p class="home-description">Для доступа к каталогу необходимо <strong>авторизоваться</strong>.</p>
+        <p>
+            <a href="/boardgames" class="btn btn-primary btn-lg">Войти и перейти к играм</a>
+        </p>
+        <p class="home-credentials">
+            Проект учебный, поэтому данные для авторизации указываются тут открыто.<br>
+            Используйте логин <code>user</code> / пароль <code>user123</code> (просмотр) или <code>admin</code> / <code>admin123</code> (администрирование).
+        </p>
+    </div>
+
+    <div th:if="${authenticated}" class="home-buttons">
+        <a href="/boardgames" class="btn btn-primary home-btn">Игры</a>
+        <a href="/publishers" class="btn btn-primary home-btn">Издатели</a>
+        <form action="/logout" method="post" class="action-form">
+            <button type="submit" class="btn logout-btn home-btn">Выйти</button>
+        </form>
+    </div>
+
+    <div class="home-footer">
+        <span th:if="${authenticated}">Вы авторизованы как <strong><span sec:authentication="name"></span></strong>. </span>
+        <span>Для выхода закройте браузер или используйте кнопку выше.</span>
+    </div>
+</div>
+</body>
+</html>

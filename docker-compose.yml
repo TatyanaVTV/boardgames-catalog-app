@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: catalog_postgres
+    environment:
+      POSTGRES_DB: bgcatalog_db
+      POSTGRES_USER: bgcatalog_user
+      POSTGRES_PASSWORD: bgcatalog_pass
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:

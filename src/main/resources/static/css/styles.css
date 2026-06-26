@@ -1,0 +1,322 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: #f8faff;
+    color: #1e293b;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0, 20, 50, 0.08);
+    padding: 2rem 2rem 2.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #0a2a5c;
+    margin-bottom: 1.8rem;
+    border-bottom: 3px solid #dbe7f5;
+    padding-bottom: 0.6rem;
+    letter-spacing: -0.3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    margin-bottom: 2.5rem;
+}
+
+th {
+    background: #e6eff9;
+    color: #0a2a5c;
+    font-weight: 600;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 0.95rem;
+    border-bottom: 2px solid #b8cbe0;
+}
+
+td {
+    padding: 12px 12px;
+    border-bottom: 1px solid #e9eef3;
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #f4f9ff;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+td form {
+    display: inline-block;
+    margin: 0 4px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    text-align: center;
+}
+.btn-danger {
+    background: #b22234;
+    color: white;
+}
+.btn-danger:hover {
+    background: #7a1a1f;
+}
+.btn-success {
+    background: #2a7a4a;
+    color: white;
+}
+.btn-success:hover {
+    background: #1a5533;
+}
+.btn-primary {
+    background: #1a5a9c;
+    color: white;
+}
+.btn-primary:hover {
+    background: #0e3d6e;
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #0a2a5c;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+form:not(.inline) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: center;
+    background: #f2f7fd;
+    padding: 20px 24px;
+    border-radius: 20px;
+    margin-top: 0.5rem;
+}
+
+form:not(.inline) input,
+form:not(.inline) select {
+    background: white;
+    border: 1px solid #cfddee;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    flex: 1 1 160px;
+    min-width: 140px;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+    color: #1e293b;
+}
+
+form:not(.inline) input:focus,
+form:not(.inline) select:focus {
+    border-color: #1a5a9c;
+    box-shadow: 0 0 0 3px rgba(26, 90, 156, 0.15);
+}
+
+form:not(.inline) .btn {
+    padding: 10px 32px;
+    font-size: 1rem;
+    flex: 0 0 auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #1a5a9c;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+.back-link:hover {
+    border-bottom-color: #1a5a9c;
+}
+
+.error-container {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+.error-container h1 {
+    border-bottom: none;
+    margin-bottom: 1.2rem;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    .container {
+        padding: 1.2rem;
+    }
+    table {
+        font-size: 0.85rem;
+    }
+    th, td {
+        padding: 8px 6px;
+    }
+    form:not(.inline) {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+    form:not(.inline) input,
+    form:not(.inline) select,
+    form:not(.inline) .btn {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+
+/* ===== Дополнительные классы (вынесенные из инлайн-стилей) ===== */
+
+/* Панель пользователя */
+.user-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #dbe7f5;
+}
+.user-panel .user-info {
+    font-weight: 500;
+    color: #0a2a5c;
+}
+.user-panel .logout-btn {
+    background: #6c7a8a;
+    color: white;
+}
+.user-panel .logout-btn:hover {
+    background: #5a6a7a;
+}
+
+/* Кнопки разных размеров */
+.btn-lg {
+    padding: 10px 40px;
+    font-size: 1.1rem;
+}
+.btn-xl {
+    padding: 12px 40px;
+    font-size: 1.2rem;
+}
+
+/* Строка удалённой записи */
+.deleted-row {
+    background-color: #f8d7da;
+}
+
+/* Формы внутри ячеек таблицы (действия) */
+.action-form {
+    display: inline-block;
+    margin: 0;
+}
+.actions-header {
+    text-align: center;
+}
+
+.actions-cell {
+    text-align: center;
+}
+
+.actions-cell .action-form {
+    display: inline-block;
+    margin: 0 4px;
+}
+
+/* Главная страница */
+.home-container {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+.home-title {
+    border-bottom: none;
+    margin-bottom: 2rem;
+}
+.home-description {
+    font-size: 1.2rem;
+    color: #1e293b;
+    margin-bottom: 2rem;
+}
+.home-description strong {
+    font-weight: 600;
+}
+.home-credentials {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #5a6b7c;
+}
+.home-credentials code {
+    background: #eef2f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.home-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+.home-buttons .btn {
+    padding: 12px 40px;
+    font-size: 1.2rem;
+}
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 28px;
+    font-size: 1rem;
+    min-height: 48px;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.2;      /* чтобы текст не растягивался */
+}
+.home-footer {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: #8a9baa;
+}

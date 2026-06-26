@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Выход выполнен</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container error-container">
+    <h1 class="home-title">Вы успешно вышли из системы</h1>
+    <p style="font-size: 1.2rem; margin: 2rem 0;">
+        Для повторного входа перейдите на <a href="/" class="back-link">главную страницу</a>.
+    </p>
+    <p class="home-credentials">
+        При использовании Basic Authentication браузер может сохранять ваши учётные данные.<br>
+        Чтобы полностью завершить сеанс, закройте браузер или используйте режим инкогнито.
+    </p>
+</div>
+</body>
+</html>
